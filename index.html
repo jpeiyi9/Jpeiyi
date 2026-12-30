@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Peiyi Jiang, software engineer building developer tools and reliable infrastructure. Experience, projects and writing.">
+  <title>Peiyi Jiang</title>
+  <link rel="icon" href="images/mark.svg">
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body id="top">
+  <header>
+    <a class="mark" href="#top" aria-label="Peiyi Jiang home"><img src="images/mark.svg" alt="" width="36" height="36">jpeiyi9</a>
+    <nav aria-label="Main">
+      <a href="#blog-part">Writing</a>
+      <a href="#project-part">Projects</a>
+      <a href="#experience-part">Work</a>
+    </nav>
+    <button id="theme" aria-label="Toggle light mode" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g><path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+    </button>
+    <script>
+      const button = document.querySelector('#theme');
+      const root = document.documentElement;
+      function updateLabel() {
+        button.title = root.dataset.theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode';
+        button.setAttribute('aria-label', button.title);
+      }
+      updateLabel();
+      button.onclick = () => {
+        root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+        updateLabel();
+        try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+      };
+    </script>
+  </header>
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Hey, I’m Peiyi<span>.</span></h1>
+        <p class="intro">A <span class="pro">pro</span>grammer with a 💛 for elegant solutions, thoughtful design, and all things creative.</p>
+        <div class="links">
+          <a class="external" href="https://github.com/jpeiyi9">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.7-1.4-1.7-1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1 1.8 2.8 1.3 3.5 1 .1-.7.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6A4.7 4.7 0 0 1 5.6 8c-.1-.3-.5-1.6.2-3.3 0 0 1-.3 3.3 1.2a12 12 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 3 .2 3.3a4.7 4.7 0 0 1 1.2 3.4c0 4.7-2.9 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A12 12 0 0 0 12 0"/></svg>
+            GitHub</a>
+          <a class="external" href="https://www.linkedin.com/in/peiyi-jiang">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 0h20q2 0 2 2v20q0 2-2 2H2q-2 0-2-2V2q0-2 2-2M4 9v11h3.4V9zm1.7-5.6a2 2 0 1 0 0 4 2 2 0 1 0 0-4M10 9v11h3.4v-5.5c0-3.5 4-3.5 4 0V20h3.4v-6.7c0-5.5-5.4-5.4-7.5-2.9V9z"/></svg>
+            LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <figure>
+      <button id="city" aria-label="Send a shooting star over Toronto" title="Make a wish">
+        <canvas width="540" height="166" aria-hidden="true"></canvas>
+      </button>
+      <figcaption>
+        <div class="places">
+          <label class="picker">
+            <span id="place" aria-hidden="true">Toronto, ON</span>
+            <select id="cities" aria-label="Choose a city"></select>
+          </label>
+          <time id="local"></time>
+          <button id="shuffle" aria-label="Random city" title="Random city">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 4-2 5-3.5M14 9c2-2 3-3 5-3h2m-3-3 3 3-3 3"/></svg>
+          </button>
+        </div>
+        <button id="wish">✦ &nbsp;Make a wish</button>
+      </figcaption>
+    </figure>
+    <script src="city.js"></script>
+    <section id="blog-part">
+      <h2>Writing</h2>
+      <a class="row external" href="https://twitter.com/jpeiyi99/status/1612169585251475458"><img class="badge" src="images/pixel-webm.svg" alt=""><div>Improving Page Load Times With WebM Format</div><time datetime="2023-01-08">Jan 8, 2023</time></a>
+    </section>
+    <section id="project-part">
+      <h2>Things I’ve built</h2>
+      <a class="row external" href="https://github.com/Peiyi180/keep-it-fresh"><img class="badge" src="images/pixel-fresh.svg" alt=""><div>Keep It Fresh<small>A fridge organizer for tracking groceries.</small></div><span>React · AWS · Docker</span></a>
+      <a class="row external" href="https://github.com/Peiyi180/A-RACE"><img class="badge" src="images/pixel-race.svg" alt=""><div>A-RACE<small>Research into generating clearer commit messages for Go.</small></div><span>Python · PyTorch</span></a>
+      <a class="row external" href="https://hideinsight.netlify.app/"><img class="badge" src="images/pixel-insight.svg" alt=""><div>Hide Insight<small>A web app addressing discrimination and sexual assault at work.</small></div><span>Next.js · Spring Boot</span></a>
+    </section>
+    <section id="experience-part">
+      <h2>Where I’ve worked</h2>
+      <a class="job" href="https://robinhood.com/"><img class="badge" src="images/pixel-robinhood.svg" alt=""><span>Robinhood</span>
+          <time datetime="2025-07">Jul 2025 — Present</time>
+        </a>
+      <a class="job" href="https://www.achievers.com/"><img class="badge" src="images/pixel-achievers.svg" alt=""><span>Achievers</span>
+          <time datetime="2023-05">May 2023 — Jul 2025</time>
+        </a>
+      <a class="job" href="https://www.dashhudson.com/"><img class="badge" src="images/pixel-dash.svg" alt=""><span>Dash Hudson</span>
+          <time datetime="2021-09">Sep — Dec 2021</time>
+        </a>
+      <a class="job" href="https://www.intricategroup.com/services/software-solutions/"><img class="badge" src="images/pixel-intricate.svg" alt=""><span>Intricate Group</span>
+          <time datetime="2021-01">Jan — Apr 2021</time>
+        </a>
+    </section>
+
+  </main>
+  <footer><a class="external" href="https://www.linkedin.com/in/peiyi-jiang">Peiyi Jiang · Get in touch</a> <a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

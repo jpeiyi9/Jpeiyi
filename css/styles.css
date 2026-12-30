@@ -1,0 +1,133 @@
+:root {
+  color-scheme: dark;
+  --bg: #0d1019;
+  --text: #f5f6fa;
+  --secondary: #a3a7b0;
+  --line: #292b30;
+  --surface: #1a1c20;
+  --accent: #75e4c6;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #faf9f4;
+  --text: #16171b;
+  --secondary: #5d636f;
+  --line: #e5e6eb;
+  --surface: #f3f5f9;
+  --accent: #007866;
+}
+* { box-sizing: border-box }
+body {
+  max-width: 888px;
+  padding: 0 24px;
+  margin: auto;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  letter-spacing: -.015em;
+}
+a { text-decoration: none; color: inherit }
+a:hover,button:hover,.intro a:hover { color: var(--accent) }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+header,nav,.links,.location,.external,footer { display: flex; align-items: center }
+header { padding-top: 32px; justify-content: space-between }
+.mark img { display: block }
+nav,footer { font-size: 14px; color: var(--secondary); gap: 26px; font-weight: 500 }
+nav { margin-left: auto; margin-right: 28px }
+#theme {
+  background: var(--surface);
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  height: 38px;
+}
+#theme { cursor: pointer; width: 38px; display: grid; place-items: center }
+button svg,.location svg { stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; fill: none; width: 19px }
+.moon,[data-theme="light"] .sun { display: none }
+[data-theme="light"] .moon { display: block }
+.mark { display:flex; gap:9px; align-items:center; font: bold 17px Menlo,monospace; letter-spacing:-.06em }
+.mark img {width:30px;height:30px}
+.hero { padding: 80px 0 0 }
+h1,h2,p,figure { margin: 0 }
+h1 { font-size: clamp(42px,7.6vw,78px); letter-spacing: -.035em; word-spacing: .035em; line-height: 1.08; font-weight: 680 }
+h1 span,#wish { color:var(--accent) }
+.pro { background: repeating-linear-gradient(to right, var(--accent) 0 4px, transparent 4px 5px) left bottom / 100% 3px no-repeat; padding-bottom: 3px }
+.intro { max-width: 27em; text-wrap: balance; margin: 18px 0 0; color: var(--secondary); font-size: clamp(17px,2.2vw,20px); letter-spacing: -.024em; line-height:1.55 }
+.links { gap: 24px; margin-top: 22px; font-size:15px }
+.external { gap: 7px; font-weight: 500 }
+.external::after { content: "↗" / ""; color: var(--secondary); font: 16px Arial }
+.links svg { width: 16px; fill: currentColor }
+figure { margin: 28px 0 58px }
+figure button { display:block; background:none; border:0; padding:0; cursor:pointer }
+#city,canvas { width:100%; display:block }
+canvas { image-rendering:pixelated }
+figcaption { display:flex; align-items:center; justify-content:space-between; color:var(--secondary); font:12px Menlo,monospace }
+#wish { font:inherit; padding:10px 0 }
+#wish:hover { text-decoration:underline }
+section { padding-bottom: 60px; scroll-margin-top: 32px }
+h2 { font-size: 26px; letter-spacing: -.04em; font-weight: 600; margin-bottom: 13px }
+.job,.row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 18px 0;
+  font-size: 18px;
+  font-weight: 550;
+  border-bottom: 1px solid var(--line);
+}
+small,.job time,.row time,.row span { color: var(--secondary); font-size: 14px; font-weight: 400; letter-spacing: 0 }
+small { display:block; margin-top: 3px }
+.row { grid-template-columns: 1fr auto 16px; padding: 21px 0 }
+footer { justify-content: space-between; padding: 0 0 44px }
+@media(max-width:680px) {
+  body { padding: 0 20px }
+  header { padding-top: 20px }
+  nav { gap: 13px; margin: 0 14px 0 auto; font-size: 13px }
+  .mark { font-size:14px; gap:5px }
+  .mark img { width:23px }
+  .hero { padding: 58px 0 0 }
+  .job,.row { grid-template-columns: 1fr auto; gap: 4px; font-size:16px; align-items:start }
+  .job time { font-size: 12px; margin-top:3px }
+  .row::after { grid-column: 2; grid-row: 1 }
+  .row span,.row time { grid-column: 1; margin-top: 5px; font-size: 13px }
+  figure {margin:28px 0 40px;overflow:hidden}
+  canvas {width:140%;margin-left:-20%}
+  figcaption {font-size:11px}
+  section {padding-bottom:42px}
+}
+@media(max-width:365px) {
+  .mark img {display:none}
+  nav {gap:9px;font-size:12px}
+  body {padding:0 14px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  html { scroll-behavior: smooth }
+}
+.places,.picker { display:flex; align-items:center; gap:10px }
+.picker { position:relative; min-height:40px; color:var(--text); gap:7px }
+.picker::after { content:""; width:5px; height:5px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:translateY(-2px) rotate(45deg) }
+.picker select { position:absolute; inset:0; opacity:0; width:100%; height:100%; cursor:pointer; font-size:16px }
+.picker:focus-within { outline:2px solid var(--accent); outline-offset:-2px }
+#shuffle { display:grid; place-items:center; color:inherit; width:32px; height:36px }
+#shuffle svg { width:16px }
+.picker:hover,#shuffle:hover { color:var(--accent) }
+@media(max-width:380px) {
+  .places { gap:6px }
+  #shuffle { width:26px }
+  #wish { letter-spacing:-.4px }
+}
+
+/* Pixel badges share the same left edge across all three lists. */
+.job,.row { position:relative; padding-left:56px }
+.badge { position:absolute; left:0; width:40px; height:40px; top:50%; transform:translateY(-50%) }
+.job .badge { width:34px; height:34px; left:3px }
+@media(max-width:680px) {
+  .job,.row { padding-left:43px }
+  .badge,.job .badge { width:32px; height:32px; left:0; top:19px; transform:none }
+  .job { grid-template-columns:1fr }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .badge { transition:translate .18s ease }
+  a:hover .badge { translate:0 -3px }
+}
